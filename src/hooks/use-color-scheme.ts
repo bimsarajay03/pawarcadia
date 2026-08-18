@@ -1,1 +1,5 @@
-export { useColorScheme } from 'react-native';
+import { useThemeOverride } from '@/context/theme-override-context';
+
+export function useColorScheme() {
+  return useThemeOverride().scheme;
+}

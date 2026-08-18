@@ -1,56 +1,90 @@
-# Welcome to your Expo app 👋
+# pawArcadia
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile-first pet care app — pet profiles, daily activity/health tracking, a social feed, and
+booking walkers/sitters/vets/groomers, all in one place.
 
-## Get started
+This repo currently holds the **mobile app only**, built with Expo + React Native. It runs
+end-to-end today against mock data with one real (locally-mocked) piece — auth — built to be
+swapped for a real backend without touching screen code. See
+[`docs/PROGRESS.md`](docs/PROGRESS.md) for exactly what's built vs. planned, and
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for where this is headed.
 
-1. Install dependencies
+## Quick start
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requires Node 20+ and npm. iOS builds need Xcode + a simulator; Android builds need Android
+Studio. The web target needs nothing extra.
 
 ```bash
-npm run reset-project
+git clone <this-repo-url>
+cd pawarcadia
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then in the terminal that opens, press `w` for web, `i` for iOS simulator, or `a` for Android
+emulator — or scan the QR code with Expo Go on a physical device.
 
-### Other setup steps
+Once the app loads, sign in with the seeded demo account:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+email:    alex@pawarcadia.app
+password: pawarcadia
+```
 
-## Learn more
+(there's also a "Use demo account" button on the login screen), or sign up with any email —
+signup/login run against a local mock, no backend or network connection required.
 
-To learn more about developing your project with Expo, look at the following resources:
+### Other useful commands
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run ios       # expo start --ios
+npm run android    # expo start --android
+npm run web        # expo start --web
+npm run lint       # expo lint
+```
 
-## Join the community
+## Project structure
 
-Join our community of developers creating universal apps.
+```
+src/
+  app/                    expo-router routes (file-based routing)
+    (auth)/                login, signup
+    (app)/
+      (tabs)/               Home, Activities, Health, Social, Profile
+      *.tsx                 modal screens (booking flow, pet wiki, care guide, ...)
+  components/
+    ui/                     generic UI primitives
+    app/                    composite app components (header, tab bar, pet switcher, ...)
+  context/                  session, pet store, theme override providers
+  services/                 auth-client.ts — the one thing currently talking to a "backend"
+  mocks/                    static fixture data (pets, social, providers, extensions)
+  utils/                    selectors, formatters, storage helpers
+  constants/                design tokens (color, type, spacing)
+docs/                       architecture, stack, and progress notes
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Full breakdown in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Current progress
+
+See [`docs/PROGRESS.md`](docs/PROGRESS.md) for the full checklist. Short version: the entire
+mobile UI is built and navigable against mock data; nothing on the backend exists yet. Auth is the
+one exception — it's a local mock, but shaped exactly like a real API call so it can be swapped in
+later without touching any screen.
+
+## Docs
+
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — target system diagram, service breakdown,
+  frontend structure
+- [`docs/STACK.md`](docs/STACK.md) — tech stack, built and planned
+- [`docs/PROGRESS.md`](docs/PROGRESS.md) — what's done, what's next, known gaps
+
+## Contributing
+
+This is an early-stage project — no formal process yet. Pull requests welcome; for anything
+non-trivial, open an issue or ping in the team chat first so we don't duplicate work, especially
+around the backend services nobody's started yet.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).
